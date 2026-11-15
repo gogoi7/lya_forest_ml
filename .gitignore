@@ -17,3 +17,7 @@ scratch/
 
 # Generated run outputs
 outputs/
+# Downloaded and unpacked viewer bundles
+/galaxy_system_viewer_v0.zip
+/galaxy_system_viewer_v0/
+/galaxy_system_viewer_v0 [0-9]*/
