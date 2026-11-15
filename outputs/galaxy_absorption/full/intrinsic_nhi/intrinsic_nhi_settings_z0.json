@@ -1,0 +1,32 @@
+{
+  "snapnum": 90,
+  "half_windows_kms": [
+    300.0,
+    500.0
+  ],
+  "models": [
+    "EX_0",
+    "EX_1",
+    "EX_2",
+    "EX_3"
+  ],
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 42,
+  "wavelength_A": 1215.6701,
+  "oscillator_strength": 0.4164,
+  "tau_to_NHI_factor_cm2_per_kms": 744339688806.428,
+  "atomic_reference": "/Users/antareepgogoi/Codes/lya_forest_ml_galaxies/data/galaxy_absorption/systems/halo_058_EX_0_090.hdf5",
+  "cohort_file": "/Users/antareepgogoi/Codes/lya_forest_ml_galaxies/outputs/galaxy_absorption/full/center_offset_cohort_z0.csv",
+  "weights_file": "/Users/antareepgogoi/Codes/lya_forest_ml_galaxies/outputs/galaxy_absorption/full/mass_standardized_weights_z0.csv",
+  "window_definition": "Intrinsic profile-weighted column: K integral unscaled native tau dv in galaxy velocity window, with periodic fractional pixels",
+  "slab_definition": "Auxiliary Hubble-equivalent real-space slab: colden/H/1 fractional spatial bins; centre excludes galaxy peculiar velocity",
+  "estimator": "Equal-weight halo mean of per-halo/per-annulus ray-mean log10 NHI; NOT log10 of arithmetic mean NHI",
+  "pairing": "Ray IDs checked across models; whole-halo resampling shared across models, windows and annuli",
+  "standardization": "Original fixed target weights; independent within-type/fine-mass-stratum halo draws",
+  "contrast": "low-sSFR model-minus-EX0 response minus star-forming response",
+  "uncertainty": "Pointwise 95% percentile intervals within one box; not cosmic variance",
+  "original_products_modified": false,
+  "flux_inversion": false,
+  "tau_scaled": false,
+  "figures_half_window_kms": 300.0
+}
