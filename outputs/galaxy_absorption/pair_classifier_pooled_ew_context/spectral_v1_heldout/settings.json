@@ -1,0 +1,31 @@
+{
+  "selected": {
+    "EX_1": "ET_80",
+    "EX_2": "HGB_15",
+    "EX_3": "ET_30"
+  },
+  "search_settings": "outputs/galaxy_absorption/pair_classifier_pooled_ew_context/spectral_v1_search/settings.json",
+  "features": [
+    "W_r_A",
+    "b_over_Rvir_EX0",
+    "logM200c",
+    "low_sSFR",
+    "redshift_EX0",
+    "W_vbin_0_A",
+    "W_vbin_1_A",
+    "W_vbin_2_A",
+    "W_vbin_3_A",
+    "W_vbin_4_A",
+    "W_vbin_5_A",
+    "flux_q10",
+    "flux_q50",
+    "flux_q90",
+    "flux_std"
+  ],
+  "split": "outputs/galaxy_absorption/pair_classifier_pooled_ew_context/halo_split.csv",
+  "n_train_families": 198,
+  "n_test_families": 50,
+  "ew_predictions": "outputs/galaxy_absorption/pair_classifier_pooled_ew_context/baseline_hgb/out_of_sample_predictions.csv.gz",
+  "sklearn": "1.7.2",
+  "margin": "raw log p(alternative) - log p(EX0); positive -> alternative; tie -> EX0"
+}

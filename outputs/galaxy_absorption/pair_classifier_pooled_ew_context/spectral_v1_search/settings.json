@@ -1,0 +1,139 @@
+{
+  "N": 20,
+  "draws_per_fold": 20000,
+  "features": [
+    "W_r_A",
+    "b_over_Rvir_EX0",
+    "logM200c",
+    "low_sSFR",
+    "redshift_EX0",
+    "W_vbin_0_A",
+    "W_vbin_1_A",
+    "W_vbin_2_A",
+    "W_vbin_3_A",
+    "W_vbin_4_A",
+    "W_vbin_5_A",
+    "flux_q10",
+    "flux_q50",
+    "flux_q90",
+    "flux_std"
+  ],
+  "grid": {
+    "ET_30": [
+      "ET",
+      {
+        "bootstrap": false,
+        "max_depth": 18,
+        "max_features": 1.0,
+        "min_samples_leaf": 30,
+        "n_estimators": 160,
+        "n_jobs": 4,
+        "random_state": 42
+      }
+    ],
+    "ET_80": [
+      "ET",
+      {
+        "bootstrap": false,
+        "max_depth": 18,
+        "max_features": 0.75,
+        "min_samples_leaf": 80,
+        "n_estimators": 160,
+        "n_jobs": 4,
+        "random_state": 42
+      }
+    ],
+    "HGB_15": [
+      "HGB",
+      {
+        "early_stopping": false,
+        "l2_regularization": 8.0,
+        "learning_rate": 0.05,
+        "loss": "log_loss",
+        "max_iter": 150,
+        "max_leaf_nodes": 15,
+        "min_samples_leaf": 60,
+        "random_state": 42
+      }
+    ],
+    "HGB_5": [
+      "HGB",
+      {
+        "early_stopping": false,
+        "l2_regularization": 10.0,
+        "learning_rate": 0.05,
+        "loss": "log_loss",
+        "max_iter": 150,
+        "max_leaf_nodes": 5,
+        "min_samples_leaf": 100,
+        "random_state": 42
+      }
+    ],
+    "HGB_fixed": [
+      "saved",
+      {
+        "early_stopping": false,
+        "l2_regularization": 5.0,
+        "learning_rate": 0.05,
+        "loss": "log_loss",
+        "max_iter": 150,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 40,
+        "random_state": 42
+      }
+    ],
+    "XGB_2": [
+      "XGB",
+      {
+        "colsample_bytree": 0.9,
+        "eval_metric": "logloss",
+        "learning_rate": 0.04,
+        "max_depth": 2,
+        "min_child_weight": 12,
+        "n_estimators": 220,
+        "n_jobs": 4,
+        "objective": "binary:logistic",
+        "random_state": 42,
+        "reg_lambda": 5.0,
+        "subsample": 0.85,
+        "tree_method": "hist"
+      }
+    ],
+    "XGB_4": [
+      "XGB",
+      {
+        "colsample_bytree": 0.9,
+        "eval_metric": "logloss",
+        "learning_rate": 0.04,
+        "max_depth": 4,
+        "min_child_weight": 20,
+        "n_estimators": 220,
+        "n_jobs": 4,
+        "objective": "binary:logistic",
+        "random_state": 42,
+        "reg_lambda": 5.0,
+        "subsample": 0.85,
+        "tree_method": "hist"
+      }
+    ]
+  },
+  "ranking": "family log loss ascending, then BA20 descending; fixed HGB wins exact ties",
+  "seed_rule": "[20261122, fold]",
+  "sha256": {
+    "outputs/galaxy_absorption/full/center_offset_cohort_z0.csv": "f8e952c58cc96132d2225ae7e43a6e5da9dd7ea3b38602e9f86801ded26f3f9c",
+    "outputs/galaxy_absorption/matched_tau_higher_z/per_ray_lp1_snr20_seed42_v300_080.csv.gz": "75d02143cf5205a3d1e967239c2ac6b0666d71e7652309271377410cf6f10895",
+    "outputs/galaxy_absorption/matched_tau_higher_z/per_ray_lp1_snr20_seed42_v300_086.csv.gz": "5749aba9e730c5346ae2bf55d4d8627dc7d20523920351f68bc57533621b9e46",
+    "outputs/galaxy_absorption/matched_tau_spectral_features_v1/per_ray_features_lp1_snr20_seed42_v300_080.csv.gz": "974698e610537bd904fda204056a3f000c80139950fe237191ad82bdc0db0499",
+    "outputs/galaxy_absorption/matched_tau_spectral_features_v1/per_ray_features_lp1_snr20_seed42_v300_086.csv.gz": "6e261ec75544b924fe8e89377808634851dd3e64f80bec2d7f5c737034ff138c",
+    "outputs/galaxy_absorption/matched_tau_spectral_features_v1/per_ray_features_lp1_snr20_seed42_v300_090.csv.gz": "a788d379c25ef73be3c4e2717c41c2dc932120d2d480dff04d5605fdc38ab800",
+    "outputs/galaxy_absorption/matched_tau_z0/per_ray_lp1_snr20_seed42_v300_090.csv.gz": "2977e901edefa4af86e18f4a91b63313474f08061fb3ef05c457c7897fbb5f2f",
+    "outputs/galaxy_absorption/pair_classifier_pooled_ew_context/baseline_hgb/settings.json": "33386009bd7c86a82257ca10df04f89e044c2d9d25886360922871226e337fbc",
+    "outputs/galaxy_absorption/pair_classifier_pooled_ew_context/spectral_v1_fixed_hgb_cv/paired_train_oof.csv.gz": "a7b2107647702342ae02ad4c35f15e2b1609511a9f9899b1fbbe1390a7425825",
+    "outputs/galaxy_absorption/pair_classifier_pooled_ew_context/spectral_v1_fixed_hgb_cv/settings.json": "b56f0ad324ef15fa3889c886f44942153f3075a74c3231b55fe957b6fecea3ff",
+    "outputs/galaxy_absorption/redshift_evolution/snap080/cohort.csv": "092486c8ed94e841890ae65fcb63a5f6ecee840dfccbdab53ae439b5d55ba7be",
+    "outputs/galaxy_absorption/redshift_evolution/snap086/cohort.csv": "2b838c8dcdca5706b3cccf7ea25c5edc203b3ceb5c46c73dce88516ede101839"
+  },
+  "sklearn": "1.7.2",
+  "training": "unweighted",
+  "xgboost": "3.2.0"
+}

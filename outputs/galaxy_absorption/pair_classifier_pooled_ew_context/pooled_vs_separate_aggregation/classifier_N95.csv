@@ -1,0 +1,7 @@
+training,alternative,classifier_N95,status,BA_at_N95_pct,BA_at_50_pct,EX0_recall_at_50_pct,alt_recall_at_50_pct
+pooled,EX_1,,not_reached_through_50,,71.28,67.059,75.50099999999999
+separate_epochs,EX_1,,not_reached_through_50,,66.14525,69.345,62.945499999999996
+pooled,EX_2,16,reached,95.12825000000001,99.8985,99.8105,99.9865
+separate_epochs,EX_2,16,reached,95.00125,99.904,99.83999999999999,99.968
+pooled,EX_3,34,reached,95.02625,97.90299999999999,97.913,97.893
+separate_epochs,EX_3,34,reached,95.07075,97.90725,97.7485,98.066

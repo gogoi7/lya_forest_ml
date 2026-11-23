@@ -1,0 +1,115 @@
+{
+  "manifest": "/scratch/08488/anta1997/EX_IllustrisTNG/forest_080_086.9mOssgou/z0_b15_seed42.npz",
+  "manifest_sha256": "a66e12b706033c2e4ed57ef54aea54ccc69e6a24c97a260fe09df9d30e312ebd",
+  "n_train": 7980,
+  "n_test": 2010,
+  "target_definition": "Equal-weighted mean of the four raw training mean fluxes at each snapshot",
+  "results": {
+    "086": {
+      "target_mean_flux": 0.9669384848675864,
+      "models": {
+        "EX_0": {
+          "source": "/scratch/08488/anta1997/EX_IllustrisTNG/forest_080_086.9mOssgou/EX_IllustrisTNG/EX_0/snap086/rand_spectra_snap086.hdf5",
+          "redshift": 0.10005315893672084,
+          "scale_factor": 0.909046978208372,
+          "native_pixels": 2382,
+          "raw_train_mean_flux": 0.9669803625610268,
+          "tau_scale": 1.0018898879963731,
+          "matched_train_mean_flux": 0.9669384848675884,
+          "train_residual": 1.9984014443252818e-15,
+          "matched_test_mean_flux": 0.9672012334284554,
+          "test_residual": 0.00026274856086905274
+        },
+        "EX_1": {
+          "source": "/scratch/08488/anta1997/EX_IllustrisTNG/forest_080_086.9mOssgou/EX_IllustrisTNG/EX_1/snap086/rand_spectra_snap086.hdf5",
+          "redshift": 0.10005315893672084,
+          "scale_factor": 0.909046978208372,
+          "native_pixels": 2382,
+          "raw_train_mean_flux": 0.9685638284255244,
+          "tau_scale": 1.0783792475066765,
+          "matched_train_mean_flux": 0.9669384848675868,
+          "train_residual": 4.440892098500626e-16,
+          "matched_test_mean_flux": 0.9676197701050477,
+          "test_residual": 0.0006812852374613598
+        },
+        "EX_2": {
+          "source": "/scratch/08488/anta1997/EX_IllustrisTNG/forest_080_086.9mOssgou/EX_IllustrisTNG/EX_2/snap086/rand_spectra_snap086.hdf5",
+          "redshift": 0.10005315893672084,
+          "scale_factor": 0.909046978208372,
+          "native_pixels": 2382,
+          "raw_train_mean_flux": 0.9639910301426382,
+          "tau_scale": 0.8799745587602417,
+          "matched_train_mean_flux": 0.9669384848675876,
+          "train_residual": 1.2212453270876722e-15,
+          "matched_test_mean_flux": 0.9670990264513358,
+          "test_residual": 0.0001605415837494517
+        },
+        "EX_3": {
+          "source": "/scratch/08488/anta1997/EX_IllustrisTNG/forest_080_086.9mOssgou/EX_IllustrisTNG/EX_3/snap086/rand_spectra_snap086.hdf5",
+          "redshift": 0.10005315893672084,
+          "scale_factor": 0.909046978208372,
+          "native_pixels": 2382,
+          "raw_train_mean_flux": 0.9682187183411562,
+          "tau_scale": 1.06195177516862,
+          "matched_train_mean_flux": 0.9669384848675106,
+          "train_residual": -7.582823258189819e-14,
+          "matched_test_mean_flux": 0.9676596825506332,
+          "test_residual": 0.0007211976830467925
+        }
+      }
+    },
+    "080": {
+      "target_mean_flux": 0.9581169042919896,
+      "models": {
+        "EX_0": {
+          "source": "/scratch/08488/anta1997/EX_IllustrisTNG/forest_080_086.9mOssgou/EX_IllustrisTNG/EX_0/snap080/rand_spectra_snap080.hdf5",
+          "redshift": 0.2695879598716575,
+          "scale_factor": 0.7876571231040107,
+          "native_pixels": 2257,
+          "raw_train_mean_flux": 0.9577691874601969,
+          "tau_scale": 0.9875091235445518,
+          "matched_train_mean_flux": 0.9581169042919867,
+          "train_residual": -2.886579864025407e-15,
+          "matched_test_mean_flux": 0.957091592832096,
+          "test_residual": -0.0010253114598935964
+        },
+        "EX_1": {
+          "source": "/scratch/08488/anta1997/EX_IllustrisTNG/forest_080_086.9mOssgou/EX_IllustrisTNG/EX_1/snap080/rand_spectra_snap080.hdf5",
+          "redshift": 0.2695879598716575,
+          "scale_factor": 0.7876571231040107,
+          "native_pixels": 2257,
+          "raw_train_mean_flux": 0.9600219940545004,
+          "tau_scale": 1.0731394073224676,
+          "matched_train_mean_flux": 0.958116904291991,
+          "train_residual": 1.4432899320127035e-15,
+          "matched_test_mean_flux": 0.9580427421709597,
+          "test_residual": -7.416212102984154e-05
+        },
+        "EX_2": {
+          "source": "/scratch/08488/anta1997/EX_IllustrisTNG/forest_080_086.9mOssgou/EX_IllustrisTNG/EX_2/snap080/rand_spectra_snap080.hdf5",
+          "redshift": 0.2695879598716575,
+          "scale_factor": 0.7876571231040107,
+          "native_pixels": 2257,
+          "raw_train_mean_flux": 0.9547810050691143,
+          "tau_scale": 0.8897719059079324,
+          "matched_train_mean_flux": 0.958116904291992,
+          "train_residual": 2.4424906541753444e-15,
+          "matched_test_mean_flux": 0.9580614071581258,
+          "test_residual": -5.5497133863768866e-05
+        },
+        "EX_3": {
+          "source": "/scratch/08488/anta1997/EX_IllustrisTNG/forest_080_086.9mOssgou/EX_IllustrisTNG/EX_3/snap080/rand_spectra_snap080.hdf5",
+          "redshift": 0.26996399694628015,
+          "scale_factor": 0.7874238973739193,
+          "native_pixels": 2256,
+          "raw_train_mean_flux": 0.959895430584147,
+          "tau_scale": 1.068330981310384,
+          "matched_train_mean_flux": 0.9581169042919897,
+          "train_residual": 1.1102230246251565e-16,
+          "matched_test_mean_flux": 0.958427939039795,
+          "test_residual": 0.000311034747805361
+        }
+      }
+    }
+  }
+}

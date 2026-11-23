@@ -1,0 +1,22 @@
+{
+  "prediction_source": "outputs/galaxy_absorption/pair_classifier_pooled_ew_context/spectral_v1_heldout/paired_test_margins.csv.gz",
+  "prediction_sha256": "d92643ae5f68591aca0e00b1830e2e22224385a88ea4f2dc875ba9d0cdee297f",
+  "prediction_split": "test",
+  "n_families": 50,
+  "draws": 200000,
+  "seed": 20261116,
+  "sampling": "families uniformly without replacement; one uniformly sampled retained halo-epoch per family; one uniformly sampled ray per halo-epoch",
+  "shared_draws_across_classes_and_comparisons": true,
+  "aggregation": "sum log_p_alt - log_p_EX0; positive -> alternative; tie -> EX0",
+  "N1": "exact enumeration with equal family weights",
+  "N95": "smallest evaluated integer N with balanced accuracy >= 0.95",
+  "uncertainty": "paired Monte Carlo SE only; fixed fitted models and test families",
+  "extrapolation": false,
+  "roles": [
+    "ew",
+    "fixed",
+    "selected"
+  ],
+  "batch_size": 5000,
+  "shared_draws_across_roles": true
+}

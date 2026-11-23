@@ -1,0 +1,144 @@
+{
+  "snapshot": 90,
+  "tau_convention": "matched",
+  "condition": "lp1_snr20",
+  "noise_seed": 42,
+  "snr_resel": 20,
+  "half_window_kms": 300,
+  "flux_clipped": false,
+  "features": [
+    "W_vbin_0_A",
+    "W_vbin_1_A",
+    "W_vbin_2_A",
+    "W_vbin_3_A",
+    "W_vbin_4_A",
+    "W_vbin_5_A",
+    "flux_q10",
+    "flux_q50",
+    "flux_q90",
+    "flux_std"
+  ],
+  "velocity_bin_edges_kms": [
+    -300.0,
+    -200.0,
+    -100.0,
+    0.0,
+    100.0,
+    200.0,
+    300.0
+  ],
+  "velocity_bin_names": [
+    "W_vbin_0_A",
+    "W_vbin_1_A",
+    "W_vbin_2_A",
+    "W_vbin_3_A",
+    "W_vbin_4_A",
+    "W_vbin_5_A"
+  ],
+  "flux_quantiles": "inverse weighted empirical CDF; pixel-window overlap weights",
+  "flux_std": "population standard deviation with pixel-window overlap weights",
+  "noise_replay": "default_rng([42, model_number]); original manifest order; 512-ray blocks",
+  "reference_EW_path": "/Users/antareepgogoi/Codes/lya_forest_ml_galaxies/outputs/galaxy_absorption/matched_tau_z0/per_ray_lp1_snr20_seed42_v300_090.csv.gz",
+  "reference_EW_sha256": "2977e901edefa4af86e18f4a91b63313474f08061fb3ef05c457c7897fbb5f2f",
+  "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+  "sources": [
+    {
+      "path": "/Users/antareepgogoi/Codes/lya_forest_ml_galaxies/data/galaxy_absorption/spectra/galaxy_full_EX_0_090.hdf5",
+      "epoch": {
+        "snapnum": 90,
+        "model": "EX_0",
+        "redshift": 2.220446049250313e-16,
+        "scale_factor": 0.9999999999999998,
+        "box_ckpch": 25000.0,
+        "hubble": 0.6711,
+        "vmax_kms": 2499.9999999999995,
+        "velfac_kms_per_ckpch": 0.09999999999999998,
+        "n_rays": 11856,
+        "n_halos": 247,
+        "n_pixels_native": 2499,
+        "dv_native_kms": 1.0004001600640253
+      },
+      "tau_multiplier": 0.970524389797202,
+      "manifest_sha256": "aa6c3b1bc967433365ec953ce4a70aeabea6dde46e5ae62ff9f2bd8e0ed5fcec"
+    },
+    {
+      "path": "/Users/antareepgogoi/Codes/lya_forest_ml_galaxies/data/galaxy_absorption/spectra/galaxy_full_EX_1_090.hdf5",
+      "epoch": {
+        "snapnum": 90,
+        "model": "EX_1",
+        "redshift": 2.220446049250313e-16,
+        "scale_factor": 0.9999999999999998,
+        "box_ckpch": 25000.0,
+        "hubble": 0.6711,
+        "vmax_kms": 2499.9999999999995,
+        "velfac_kms_per_ckpch": 0.09999999999999998,
+        "n_rays": 11856,
+        "n_halos": 247,
+        "n_pixels_native": 2499,
+        "dv_native_kms": 1.0004001600640253
+      },
+      "tau_multiplier": 1.0675314406392244,
+      "manifest_sha256": "b6ffab99ad89ab43d56715e09447a32f95e6c0c88ccfb635701b88e80da20cc9"
+    },
+    {
+      "path": "/Users/antareepgogoi/Codes/lya_forest_ml_galaxies/data/galaxy_absorption/spectra/galaxy_full_EX_2_090.hdf5",
+      "epoch": {
+        "snapnum": 90,
+        "model": "EX_2",
+        "redshift": 2.220446049250313e-16,
+        "scale_factor": 0.9999999999999998,
+        "box_ckpch": 25000.0,
+        "hubble": 0.6711,
+        "vmax_kms": 2499.9999999999995,
+        "velfac_kms_per_ckpch": 0.09999999999999998,
+        "n_rays": 11856,
+        "n_halos": 247,
+        "n_pixels_native": 2499,
+        "dv_native_kms": 1.0004001600640253
+      },
+      "tau_multiplier": 0.8768067115476661,
+      "manifest_sha256": "b7daff8a2c2abde3dc7948bcf2072e2c05d6b8333d3e3ed8096b042069d8f2a6"
+    },
+    {
+      "path": "/Users/antareepgogoi/Codes/lya_forest_ml_galaxies/data/galaxy_absorption/spectra/galaxy_full_EX_3_090.hdf5",
+      "epoch": {
+        "snapnum": 90,
+        "model": "EX_3",
+        "redshift": 2.220446049250313e-16,
+        "scale_factor": 0.9999999999999998,
+        "box_ckpch": 25000.0,
+        "hubble": 0.6711,
+        "vmax_kms": 2499.9999999999995,
+        "velfac_kms_per_ckpch": 0.09999999999999998,
+        "n_rays": 11856,
+        "n_halos": 247,
+        "n_pixels_native": 2499,
+        "dv_native_kms": 1.0004001600640253
+      },
+      "tau_multiplier": 1.1073057870014982,
+      "manifest_sha256": "45aba2056e396520de683dabdd24e06af7511c4a3a625d7e691f6e9a5c35a3db"
+    }
+  ],
+  "validation": [
+    {
+      "model": "EX_0",
+      "n_rays": 11856,
+      "max_EW_difference_A": 1.7763568394002505e-15
+    },
+    {
+      "model": "EX_1",
+      "n_rays": 11856,
+      "max_EW_difference_A": 1.3322676295501878e-15
+    },
+    {
+      "model": "EX_2",
+      "n_rays": 11856,
+      "max_EW_difference_A": 1.3322676295501878e-15
+    },
+    {
+      "model": "EX_3",
+      "n_rays": 11856,
+      "max_EW_difference_A": 1.7763568394002505e-15
+    }
+  ]
+}

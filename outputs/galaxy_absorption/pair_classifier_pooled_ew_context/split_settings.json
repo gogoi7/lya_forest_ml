@@ -1,0 +1,27 @@
+{
+  "branch": "experiment/galaxy-absorption",
+  "grouping": "EX0 overlap connected components; all top links plus secondary fraction >= 0.05",
+  "family_map": "outputs/galaxy_absorption/cross_epoch_groups/family_map_secondary_0p05.csv",
+  "family_map_sha256": "db1bcf86e037da5362882bfe1e6bcde4395d9163dd3b2f45cad2c07926036ea7",
+  "cohort_sources": {
+    "90": {
+      "path": "outputs/galaxy_absorption/matched_tau_z0/pair_classifier_090_ew_context/halo_split.csv",
+      "sha256": "435517dd4ce08488bed44f161f71c228df8933c3f7de117d9fed1d66c48f5763"
+    },
+    "86": {
+      "path": "outputs/galaxy_absorption/matched_tau_higher_z/pair_classifier_086_ew_context/halo_split.csv",
+      "sha256": "6571bac45d40c208f157b2cc05c9c473840731e5d6262da68f35ab0f14195a1c"
+    },
+    "80": {
+      "path": "outputs/galaxy_absorption/matched_tau_higher_z/pair_classifier_080_ew_context/halo_split.csv",
+      "sha256": "9f19ca70344b7a12fcbbdd60694dd0295ad3ac6e738dc2b042f47690c41d883b"
+    }
+  },
+  "test_fraction_of_families": 0.2,
+  "split_seed": 42,
+  "cv_folds": 4,
+  "cv_seed": 1729,
+  "n_train_families": 198,
+  "n_test_families": 50,
+  "forecast_unit": "one halo at one epoch, one ray, per distinct family"
+}

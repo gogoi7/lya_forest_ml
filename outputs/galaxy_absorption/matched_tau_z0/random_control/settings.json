@@ -1,0 +1,224 @@
+{
+  "tau_scales": {
+    "EX_0": 0.970524389797202,
+    "EX_1": 1.0675314406392244,
+    "EX_2": 0.8768067115476661,
+    "EX_3": 1.1073057870014982
+  },
+  "calibration": "/Users/antareepgogoi/Codes/lya_forest_ml/outputs/uvb_mean_flux/calibration/z0_b15_seed42.json",
+  "input_files": {
+    "EX_0": "/Users/antareepgogoi/Codes/lya_forest_ml/data/raw/EX0_spectra.hdf5",
+    "EX_1": "/Users/antareepgogoi/Codes/lya_forest_ml/data/raw/EX1_spectra.hdf5",
+    "EX_2": "/Users/antareepgogoi/Codes/lya_forest_ml/data/raw/EX2_spectra.hdf5",
+    "EX_3": "/Users/antareepgogoi/Codes/lya_forest_ml/data/raw/EX3_spectra.hdf5"
+  },
+  "verified_raw_window_manifest": "/Users/antareepgogoi/Codes/lya_forest_ml_galaxies/outputs/galaxy_absorption/full/random_control/random_windows_z0.csv",
+  "window_center_seed": 42,
+  "noise_seed_sequence": "[noise_seed, model_number, 1]",
+  "measurement_settings": {
+    "tau_multiplier": 1.0,
+    "half_windows_kms": [
+      300,
+      500
+    ],
+    "W_cuts_A": [
+      0.1,
+      0.3
+    ],
+    "snr_resel": [
+      20,
+      50
+    ],
+    "noise_seeds": [
+      42,
+      43,
+      44
+    ],
+    "clean_noise_seed": -1,
+    "noise_sigma_flux": "sqrt(2) / SNR_resel",
+    "independent_noise_between_models": true,
+    "same_standard_noise_across_snr": true,
+    "flux_clipped": false,
+    "continuum": "known exactly",
+    "lsf_by_model": {
+      "EX_0": {
+        "lsf_model": "tabulated_cos",
+        "lsf_lifetime_position": 1,
+        "lsf_grating": "G130M",
+        "lsf_cenwave": 1291,
+        "lsf_wavelength_A": 1300.0,
+        "lsf_dispersion_A_per_pixel": 0.00997,
+        "lsf_configuration_provisional": true,
+        "lsf_file": "/Users/antareepgogoi/Codes/lya_forest_ml/data/reference/cos_lsf/aa_LSFTable_G130M_1291_LP1_cn.dat",
+        "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+        "lsf_resampling": "PCHIP cumulative native-pixel weights",
+        "lsf_kernel_pixels": 739,
+        "observation_reference": "pg1048_all.dat",
+        "observation_range_A": [
+          1220.0,
+          1380.0
+        ],
+        "sampling_convention": "median valid adjacent pixel velocity spacing",
+        "pilot_noise_sigma": 0.07,
+        "noise_convention": "median reported error over valid pixels"
+      },
+      "EX_1": {
+        "lsf_model": "tabulated_cos",
+        "lsf_lifetime_position": 1,
+        "lsf_grating": "G130M",
+        "lsf_cenwave": 1291,
+        "lsf_wavelength_A": 1300.0,
+        "lsf_dispersion_A_per_pixel": 0.00997,
+        "lsf_configuration_provisional": true,
+        "lsf_file": "/Users/antareepgogoi/Codes/lya_forest_ml/data/reference/cos_lsf/aa_LSFTable_G130M_1291_LP1_cn.dat",
+        "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+        "lsf_resampling": "PCHIP cumulative native-pixel weights",
+        "lsf_kernel_pixels": 739,
+        "observation_reference": "pg1048_all.dat",
+        "observation_range_A": [
+          1220.0,
+          1380.0
+        ],
+        "sampling_convention": "median valid adjacent pixel velocity spacing",
+        "pilot_noise_sigma": 0.07,
+        "noise_convention": "median reported error over valid pixels"
+      },
+      "EX_2": {
+        "lsf_model": "tabulated_cos",
+        "lsf_lifetime_position": 1,
+        "lsf_grating": "G130M",
+        "lsf_cenwave": 1291,
+        "lsf_wavelength_A": 1300.0,
+        "lsf_dispersion_A_per_pixel": 0.00997,
+        "lsf_configuration_provisional": true,
+        "lsf_file": "/Users/antareepgogoi/Codes/lya_forest_ml/data/reference/cos_lsf/aa_LSFTable_G130M_1291_LP1_cn.dat",
+        "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+        "lsf_resampling": "PCHIP cumulative native-pixel weights",
+        "lsf_kernel_pixels": 739,
+        "observation_reference": "pg1048_all.dat",
+        "observation_range_A": [
+          1220.0,
+          1380.0
+        ],
+        "sampling_convention": "median valid adjacent pixel velocity spacing",
+        "pilot_noise_sigma": 0.07,
+        "noise_convention": "median reported error over valid pixels"
+      },
+      "EX_3": {
+        "lsf_model": "tabulated_cos",
+        "lsf_lifetime_position": 1,
+        "lsf_grating": "G130M",
+        "lsf_cenwave": 1291,
+        "lsf_wavelength_A": 1300.0,
+        "lsf_dispersion_A_per_pixel": 0.00997,
+        "lsf_configuration_provisional": true,
+        "lsf_file": "/Users/antareepgogoi/Codes/lya_forest_ml/data/reference/cos_lsf/aa_LSFTable_G130M_1291_LP1_cn.dat",
+        "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+        "lsf_resampling": "PCHIP cumulative native-pixel weights",
+        "lsf_kernel_pixels": 739,
+        "observation_reference": "pg1048_all.dat",
+        "observation_range_A": [
+          1220.0,
+          1380.0
+        ],
+        "sampling_convention": "median valid adjacent pixel velocity spacing",
+        "pilot_noise_sigma": 0.07,
+        "noise_convention": "median reported error over valid pixels"
+      }
+    }
+  },
+  "lsf_by_model": {
+    "EX_0": {
+      "lsf_model": "tabulated_cos",
+      "lsf_lifetime_position": 1,
+      "lsf_grating": "G130M",
+      "lsf_cenwave": 1291,
+      "lsf_wavelength_A": 1300.0,
+      "lsf_dispersion_A_per_pixel": 0.00997,
+      "lsf_configuration_provisional": true,
+      "lsf_file": "../lya_forest_ml/data/reference/cos_lsf/aa_LSFTable_G130M_1291_LP1_cn.dat",
+      "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+      "lsf_resampling": "PCHIP cumulative native-pixel weights",
+      "lsf_kernel_pixels": 739,
+      "observation_reference": "pg1048_all.dat",
+      "observation_range_A": [
+        1220.0,
+        1380.0
+      ],
+      "sampling_convention": "median valid adjacent pixel velocity spacing",
+      "pilot_noise_sigma": 0.07,
+      "noise_convention": "median reported error over valid pixels",
+      "dv_out_kms": 6.906077348066298,
+      "n_pixels_out": 362
+    },
+    "EX_1": {
+      "lsf_model": "tabulated_cos",
+      "lsf_lifetime_position": 1,
+      "lsf_grating": "G130M",
+      "lsf_cenwave": 1291,
+      "lsf_wavelength_A": 1300.0,
+      "lsf_dispersion_A_per_pixel": 0.00997,
+      "lsf_configuration_provisional": true,
+      "lsf_file": "../lya_forest_ml/data/reference/cos_lsf/aa_LSFTable_G130M_1291_LP1_cn.dat",
+      "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+      "lsf_resampling": "PCHIP cumulative native-pixel weights",
+      "lsf_kernel_pixels": 739,
+      "observation_reference": "pg1048_all.dat",
+      "observation_range_A": [
+        1220.0,
+        1380.0
+      ],
+      "sampling_convention": "median valid adjacent pixel velocity spacing",
+      "pilot_noise_sigma": 0.07,
+      "noise_convention": "median reported error over valid pixels",
+      "dv_out_kms": 6.906077348066298,
+      "n_pixels_out": 362
+    },
+    "EX_2": {
+      "lsf_model": "tabulated_cos",
+      "lsf_lifetime_position": 1,
+      "lsf_grating": "G130M",
+      "lsf_cenwave": 1291,
+      "lsf_wavelength_A": 1300.0,
+      "lsf_dispersion_A_per_pixel": 0.00997,
+      "lsf_configuration_provisional": true,
+      "lsf_file": "../lya_forest_ml/data/reference/cos_lsf/aa_LSFTable_G130M_1291_LP1_cn.dat",
+      "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+      "lsf_resampling": "PCHIP cumulative native-pixel weights",
+      "lsf_kernel_pixels": 739,
+      "observation_reference": "pg1048_all.dat",
+      "observation_range_A": [
+        1220.0,
+        1380.0
+      ],
+      "sampling_convention": "median valid adjacent pixel velocity spacing",
+      "pilot_noise_sigma": 0.07,
+      "noise_convention": "median reported error over valid pixels",
+      "dv_out_kms": 6.906077348066298,
+      "n_pixels_out": 362
+    },
+    "EX_3": {
+      "lsf_model": "tabulated_cos",
+      "lsf_lifetime_position": 1,
+      "lsf_grating": "G130M",
+      "lsf_cenwave": 1291,
+      "lsf_wavelength_A": 1300.0,
+      "lsf_dispersion_A_per_pixel": 0.00997,
+      "lsf_configuration_provisional": true,
+      "lsf_file": "../lya_forest_ml/data/reference/cos_lsf/aa_LSFTable_G130M_1291_LP1_cn.dat",
+      "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+      "lsf_resampling": "PCHIP cumulative native-pixel weights",
+      "lsf_kernel_pixels": 739,
+      "observation_reference": "pg1048_all.dat",
+      "observation_range_A": [
+        1220.0,
+        1380.0
+      ],
+      "sampling_convention": "median valid adjacent pixel velocity spacing",
+      "pilot_noise_sigma": 0.07,
+      "noise_convention": "median reported error over valid pixels",
+      "dv_out_kms": 6.906077348066298,
+      "n_pixels_out": 362
+    }
+  }
+}

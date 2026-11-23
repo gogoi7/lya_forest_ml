@@ -111,7 +111,9 @@ def _read_manifest(f, model, snap):
     return rows, epoch
 
 
-def _measure_file(path, model, snap, saved, factor, template, block_size):
+def _measure_file(path, model, snap, saved, factor, template, block_size, *, tau_scale=1.0):
+    if not np.isfinite(tau_scale) or tau_scale <= 0:
+        raise ValueError("tau_scale must be finite and positive")
     ew_frames, nhi_frames = [], []
     with h5py.File(path,"r") as f:
         rows, epoch = _read_manifest(f,model,snap)
@@ -126,7 +128,7 @@ def _measure_file(path, model, snap, saved, factor, template, block_size):
             tau = np.asarray(tau_set[start:stop],dtype=float)
             if not np.isfinite(tau).all() or (tau < 0).any():
                 raise ValueError(f"{model}/{snap}: invalid native optical depths")
-            native = np.exp(-tau)
+            native = np.exp(-tau_scale * tau)
             lp1, lp1_edges, actual_dv = _forward(native,vmax,template)
             noise = {s:rng.standard_normal(lp1.shape) for s,rng in noise_rng.items()}
             base = rows.iloc[start:stop][["ray_id","group_id_EX0","b_bin"]].copy()

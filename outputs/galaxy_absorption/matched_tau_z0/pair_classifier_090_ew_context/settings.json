@@ -1,0 +1,38 @@
+{
+  "snapshot": 90,
+  "tau_convention": "matched",
+  "condition": "lp1_snr20",
+  "noise_seed": 42,
+  "half_window_kms": 300,
+  "features": [
+    "W_r_A",
+    "b_over_Rvir_EX0",
+    "logM200c",
+    "low_sSFR"
+  ],
+  "parameters": {
+    "loss": "log_loss",
+    "max_iter": 150,
+    "learning_rate": 0.05,
+    "max_leaf_nodes": 7,
+    "min_samples_leaf": 40,
+    "l2_regularization": 5.0,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "sklearn_version": "1.7.2",
+  "numpy_version": "1.26.4",
+  "inputs_sha256": {
+    "/Users/antareepgogoi/Codes/lya_forest_ml_galaxies/outputs/galaxy_absorption/matched_tau_z0/per_ray_lp1_snr20_seed42_v300_090.csv.gz": "2977e901edefa4af86e18f4a91b63313474f08061fb3ef05c457c7897fbb5f2f",
+    "/Users/antareepgogoi/Codes/lya_forest_ml_galaxies/outputs/galaxy_absorption/full/center_offset_cohort_z0.csv": "f8e952c58cc96132d2225ae7e43a6e5da9dd7ea3b38602e9f86801ded26f3f9c",
+    "/Users/antareepgogoi/Codes/lya_forest_ml_galaxies/outputs/galaxy_absorption/full/ml_feedback_tuning/984826a9e480/halo_split.csv": "435517dd4ce08488bed44f161f71c228df8933c3f7de117d9fed1d66c48f5763"
+  },
+  "positive_class": "alternative",
+  "log_ratio": "log_p_alt - log_p_EX0",
+  "probability_calibration": "none",
+  "test_interval": "2000 paired whole-halo bootstrap draws; fitted models fixed",
+  "aggregation_prediction_split": "test",
+  "direct_aggregation_max_distinct_halos": 47,
+  "ray_sampling": "uniform among 48 saved rays per uniformly sampled distinct halo",
+  "aggregation_draws_shared_across_comparisons": true
+}

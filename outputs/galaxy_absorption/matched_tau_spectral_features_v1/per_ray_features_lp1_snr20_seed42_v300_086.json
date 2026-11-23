@@ -1,0 +1,166 @@
+{
+  "tau_convention": "matched",
+  "condition": "lp1_snr20",
+  "noise_seed": 42,
+  "snr_resel": 20,
+  "half_window_kms": 300,
+  "flux_clipped": false,
+  "features": [
+    "W_vbin_0_A",
+    "W_vbin_1_A",
+    "W_vbin_2_A",
+    "W_vbin_3_A",
+    "W_vbin_4_A",
+    "W_vbin_5_A",
+    "flux_q10",
+    "flux_q50",
+    "flux_q90",
+    "flux_std"
+  ],
+  "velocity_bin_edges_kms": [
+    -300.0,
+    -200.0,
+    -100.0,
+    0.0,
+    100.0,
+    200.0,
+    300.0
+  ],
+  "velocity_bin_names": [
+    "W_vbin_0_A",
+    "W_vbin_1_A",
+    "W_vbin_2_A",
+    "W_vbin_3_A",
+    "W_vbin_4_A",
+    "W_vbin_5_A"
+  ],
+  "flux_quantiles": "inverse weighted empirical CDF; pixel-window overlap weights",
+  "flux_std": "population standard deviation with pixel-window overlap weights",
+  "noise_replay": "default_rng([42, model_number]); original manifest order; 512-ray blocks",
+  "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+  "snapshot": 86,
+  "n_rows": 47424,
+  "reference_EW_path": "outputs/galaxy_absorption/matched_tau_higher_z/per_ray_lp1_snr20_seed42_v300_086.csv.gz",
+  "reference_EW_sha256": "5749aba9e730c5346ae2bf55d4d8627dc7d20523920351f68bc57533621b9e46",
+  "sources": [
+    {
+      "path": "data/galaxy_absorption/spectra/galaxy_full_EX_0_086.hdf5",
+      "epoch": {
+        "snapnum": 86,
+        "model": "EX_0",
+        "redshift": 0.10005315893672084,
+        "scale_factor": 0.909046978208372,
+        "box_ckpch": 25000.0,
+        "hubble": 0.6711,
+        "vmax_kms": 2382.845507074809,
+        "velfac_kms_per_ckpch": 0.09531382028299237,
+        "n_rays": 11856,
+        "n_halos": 247,
+        "n_pixels_native": 2382,
+        "dv_native_kms": 1.000354956790432,
+        "n_pixels_lp1": 345,
+        "dv_lp1_kms": 6.906798571231331
+      },
+      "tau_multiplier": 1.0018898879963731,
+      "manifest_sha256": "746500324c6e49882b1d542af40cae398880e4cab152c2d3bd811d800dd656f8"
+    },
+    {
+      "path": "data/galaxy_absorption/spectra/galaxy_full_EX_1_086.hdf5",
+      "epoch": {
+        "snapnum": 86,
+        "model": "EX_1",
+        "redshift": 0.10005315893672084,
+        "scale_factor": 0.909046978208372,
+        "box_ckpch": 25000.0,
+        "hubble": 0.6711,
+        "vmax_kms": 2382.845507074809,
+        "velfac_kms_per_ckpch": 0.09531382028299237,
+        "n_rays": 11856,
+        "n_halos": 247,
+        "n_pixels_native": 2382,
+        "dv_native_kms": 1.000354956790432,
+        "n_pixels_lp1": 345,
+        "dv_lp1_kms": 6.906798571231331
+      },
+      "tau_multiplier": 1.0783792475066765,
+      "manifest_sha256": "c0392765013654e7ce28a0008b93de7af6292a76bd731c1b7e6cd2811a8ccb92"
+    },
+    {
+      "path": "data/galaxy_absorption/spectra/galaxy_full_EX_2_086.hdf5",
+      "epoch": {
+        "snapnum": 86,
+        "model": "EX_2",
+        "redshift": 0.10005315893672084,
+        "scale_factor": 0.909046978208372,
+        "box_ckpch": 25000.0,
+        "hubble": 0.6711,
+        "vmax_kms": 2382.845507074809,
+        "velfac_kms_per_ckpch": 0.09531382028299237,
+        "n_rays": 11856,
+        "n_halos": 247,
+        "n_pixels_native": 2382,
+        "dv_native_kms": 1.000354956790432,
+        "n_pixels_lp1": 345,
+        "dv_lp1_kms": 6.906798571231331
+      },
+      "tau_multiplier": 0.8799745587602417,
+      "manifest_sha256": "11a3f2dba73a8bd6a48b7001e5de2f287aed62afa53edcd30042d2895385827a"
+    },
+    {
+      "path": "data/galaxy_absorption/spectra/galaxy_full_EX_3_086.hdf5",
+      "epoch": {
+        "snapnum": 86,
+        "model": "EX_3",
+        "redshift": 0.10005315893672084,
+        "scale_factor": 0.909046978208372,
+        "box_ckpch": 25000.0,
+        "hubble": 0.6711,
+        "vmax_kms": 2382.845507074809,
+        "velfac_kms_per_ckpch": 0.09531382028299237,
+        "n_rays": 11856,
+        "n_halos": 247,
+        "n_pixels_native": 2382,
+        "dv_native_kms": 1.000354956790432,
+        "n_pixels_lp1": 345,
+        "dv_lp1_kms": 6.906798571231331
+      },
+      "tau_multiplier": 1.06195177516862,
+      "manifest_sha256": "5f5c3d59d7e113edce940864d71d33fa290b0403c5d4ccc84bffc80d5e0044c9"
+    }
+  ],
+  "validation": [
+    {
+      "model": "EX_0",
+      "n_rays": 11856,
+      "max_EW_difference_A": 1.3322676295501878e-15,
+      "max_clean_EW_difference_A": 4.440892098500626e-16,
+      "max_noise_delta_difference_A": 1.4311468676808659e-15,
+      "max_bin_sum_difference_A": 1.3322676295501878e-15
+    },
+    {
+      "model": "EX_1",
+      "n_rays": 11856,
+      "max_EW_difference_A": 1.7763568394002505e-15,
+      "max_clean_EW_difference_A": 4.440892098500626e-16,
+      "max_noise_delta_difference_A": 1.7468665403086447e-15,
+      "max_bin_sum_difference_A": 1.3322676295501878e-15
+    },
+    {
+      "model": "EX_2",
+      "n_rays": 11856,
+      "max_EW_difference_A": 1.7763568394002505e-15,
+      "max_clean_EW_difference_A": 4.440892098500626e-16,
+      "max_noise_delta_difference_A": 1.6965595595053173e-15,
+      "max_bin_sum_difference_A": 1.3322676295501878e-15
+    },
+    {
+      "model": "EX_3",
+      "n_rays": 11856,
+      "max_EW_difference_A": 1.7763568394002505e-15,
+      "max_clean_EW_difference_A": 4.440892098500626e-16,
+      "max_noise_delta_difference_A": 1.8110513089197866e-15,
+      "max_bin_sum_difference_A": 1.3322676295501878e-15
+    }
+  ],
+  "table_sha256": "6e261ec75544b924fe8e89377808634851dd3e64f80bec2d7f5c737034ff138c"
+}

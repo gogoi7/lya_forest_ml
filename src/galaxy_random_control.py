@@ -46,7 +46,7 @@ def _layout(path):
                 box_ckpch=box, hubble=hubble, vmax_kms=0.1 * box)
 
 
-def _measure(paths, lsf_path, settings, seed, block_size):
+def _measure(paths, lsf_path, settings, seed, block_size, *, tau_scales=None):
     layouts = {model: _layout(path) for model, path in paths.items()}
     ref = layouts["EX_0"]
     for model, layout in layouts.items():
@@ -66,6 +66,9 @@ def _measure(paths, lsf_path, settings, seed, block_size):
     edges = np.linspace(0., vmax, n_pixels + 1)
     frames, lsf_by_model = [], {}
     for number, model in enumerate(MODELS):
+        scale = 1.0 if tau_scales is None else float(tau_scales[model])
+        if not np.isfinite(scale) or scale <= 0:
+            raise ValueError(f"{model}: invalid tau scale {scale}")
         # Separate streams from galaxy pixels, with the same Gaussian noise law.
         rngs = {s: np.random.default_rng([s, number, 1]) for s in settings["noise_seeds"]}
         with h5py.File(paths[model], "r") as f:
@@ -74,7 +77,7 @@ def _measure(paths, lsf_path, settings, seed, block_size):
                 tau = np.asarray(f["tau/H/1/1215"][start:stop], dtype=float)
                 if not np.isfinite(tau).all() or (tau < 0).any():
                     raise ValueError(f"{model}: nonfinite or negative native tau")
-                native = np.exp(-tau)
+                native = np.exp(-scale * tau)
                 lp1, dv_lp1, lsf_meta = prepare_lp1_flux(native, vmax/n_pixels, lsf_path)
                 np.testing.assert_allclose(lp1.mean(axis=1), native.mean(axis=1), rtol=0, atol=1e-11)
                 expected = settings["lsf_by_model"][model]
@@ -166,10 +169,13 @@ def _galaxy_regions(halo):
     return pd.concat(frames, ignore_index=True)
 
 
-def _compare_galaxies(full_root, random_wide, random_summary, random_boot, n_boot, seed):
-    halo = pd.read_csv(full_root/"halo_measurements_z0.csv")
+def _compare_galaxies(full_root, random_wide, random_summary, random_boot,
+                      n_boot, seed, *, halo_path=None, cohort_path=None):
+    halo = pd.read_csv(full_root / "halo_measurements_z0.csv" if halo_path is None else halo_path)
     wide = _wide(_galaxy_regions(halo), "group_id_EX0", extra=("sample",))
-    cohort = pd.read_csv(full_root/"center_offset_cohort_z0.csv", index_col="group_id_EX0")
+    if cohort_path is None:
+        cohort_path = full_root / "center_offset_cohort_z0.csv"
+    cohort = pd.read_csv(cohort_path, index_col="group_id_EX0")
     if cohort.index.has_duplicates or set(cohort.index) != set(wide.index):
         raise ValueError("Saved offset cohort and galaxy measurements disagree")
     retained = cohort.retained.astype(str).str.lower().map({"true": True, "false": False})
