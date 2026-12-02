@@ -8,8 +8,29 @@ These are results for selected absorber windows in the frozen z=0 mocks.
 
 This checkpoint supersedes the earlier 50 km/s merging procedure for the Sujin
 export. The earlier README incidence and profile summaries describe that older
-selection; newly generated incidence/stack tables live in the corrected run's
-output directory and must be consulted before quoting revised contrasts.
+selection. The table below gives the revised incidence contrasts for the held-out path.
+
+## Noisy incidence with flux recovery
+
+- The **detector** (`recovery085_v1`) finds local minima in the centered three-bin mean of the noisy, mean-flux-matched z = 0 COS LP1 spectra. It requires `F_min < 0.85` and `(1 − F_min)/(sigma_bin/sqrt(3)) ≥ 3`, with `sigma_bin = sqrt(2)/(S/N)`. It counts only the deepest qualifying minimum in each connected periodic region below 0.85. Recovery to 0.85 separates troughs.
+- The **held-out path** is 134 bundles × 15 sightlines × 2,500 km/s = 5,025,000 km/s per model per seed, including sightlines with zero detections.
+- The **noise seeds** are `20260929`, `20260930`, and `20261001`. The rates give each seed equal weight.
+- The **bootstrap** draws 134 whole bundles with replacement 5,000 times (seed `20261011`), using the same draws for every model, noise seed, and S/N. For each contrast, we subtract each seed’s full-path contrast from its bootstrap draws, pool the deviations across seeds, and add their 2.5th and 97.5th percentiles to the three-seed mean contrast. The intervals apply to the full held-out path (`n_target = null`).
+
+Rates and contrasts count detections per 10,000 km/s across all trough depths. Brackets give pointwise 95% intervals for the paired contrasts.
+
+| S/N per resolution element | EX0 rate | EX1 − EX0 | EX2 − EX0 | EX3 − EX0 |
+|---:|---:|---:|---:|---:|
+| 10 | 7.6365 | −0.0650 [−0.3018, +0.1778] | −0.0617 [−0.2985, +0.1791] | +0.1566 [−0.0883, +0.4014] |
+| 15 | 10.4776 | −0.0677 [−0.3781, +0.2488] | −0.1406 [−0.4452, +0.1539] | +0.3768 [+0.0663, +0.6912] |
+| 20 | 8.2833 | −0.0498 [−0.2846, +0.1950] | +0.0106 [−0.2143, +0.2375] | +0.3874 [+0.1625, +0.6222] |
+| 30 | 6.5141 | −0.0139 [−0.2010, +0.1771] | +0.0438 [−0.1214, +0.2090] | +0.3622 [+0.1891, +0.5393] |
+| 50 | 5.8667 | −0.0418 [−0.1811, +0.0995] | +0.0172 [−0.1041, +0.1367] | +0.3250 [+0.1837, +0.4663] |
+| 80 | 5.6292 | −0.0080 [−0.1254, +0.1114] | +0.0504 [−0.0511, +0.1519] | +0.3111 [+0.1937, +0.4285] |
+
+The EX3 − EX0 interval lies above zero at S/N 15, 20, 30, 50, and 80. It includes zero at S/N 10. The EX1 − EX0 and EX2 − EX0 intervals include zero at every tested S/N.
+
+The October 19 output directory is `outputs/cos_lsf_snr/strong_absorbers/recovery085_20261019T072243078016Z/`. The table uses the `depth_label = all` rows. [Rates for all four models](../../outputs/cos_lsf_snr/strong_absorbers/recovery085_20261019T072243078016Z/observable_incidence.csv) · [Paired contrasts](../../outputs/cos_lsf_snr/strong_absorbers/recovery085_20261019T072243078016Z/incidence_differences_vs_EX0.csv) · [Run settings and provenance](../../outputs/cos_lsf_snr/strong_absorbers/recovery085_20261019T072243078016Z/provenance.json)
 
 ## Detection and visual checks
 

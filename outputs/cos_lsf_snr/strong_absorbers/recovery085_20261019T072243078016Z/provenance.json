@@ -1,0 +1,1007 @@
+{
+  "dataset_id": "32758f54c06ecc72c3af94935fb2e814b73582edd09456dfdeb61739f59ece78",
+  "created_utc": "2026-10-19T08:10:29.445536+00:00",
+  "settings": {
+    "schema_version": 2,
+    "detector_version": "recovery085_v1",
+    "id_schema_version": 1,
+    "models": [
+      "EX0",
+      "EX1",
+      "EX2",
+      "EX3"
+    ],
+    "export_snrs": [
+      20,
+      50
+    ],
+    "analysis_snrs": [
+      10,
+      15,
+      20,
+      30,
+      50,
+      80
+    ],
+    "noise_seeds": [
+      20260929,
+      20260930,
+      20261001
+    ],
+    "dv_kms": 6.906077348066298,
+    "smoothing": "Arithmetic three-bin mean, periodic on mock sightlines",
+    "flux_cut_strict": 0.85,
+    "significance_cut_inclusive": 3.0,
+    "recovery_flux_inclusive": 0.85,
+    "merge_rule": "One deepest eligible minimum per connected smoothed-F<0.85 region; join circular ends; ties by smallest pixel index",
+    "n_merged": "Number of flux- and significance-qualified minima in that region, including the retained minimum",
+    "flux": "Unsmoothed noisy continuum-normalized flux; unclipped; 87 float32 bins",
+    "noise": "Independent Gaussian per output bin, sigma=sqrt(2)/SNR; paired standard-normal draws across SNR for each model/seed",
+    "window_center_range_kms": [
+      -296.96132596685084,
+      296.96132596685084
+    ],
+    "ew_support_kms": [
+      -300.0,
+      300.0
+    ],
+    "role_names": [
+      "train",
+      "validation",
+      "calibration",
+      "test"
+    ],
+    "role_split_keys": {
+      "train": "fit_los",
+      "validation": "tune_los",
+      "calibration": "calibration_los",
+      "test": "test_los"
+    },
+    "calibration_policy": "Reserved 798 original calibration LOS; excluded from fitting and tuning",
+    "grouping": "group_id=los_id, shared across every model, SNR, seed and window",
+    "saturated_policy": "Retain all saturated/broad/whole-period troughs; supply observed-noisy-flux flags; no new rejection cut",
+    "trough_n_bins": "Count of connected bins below recovery in the periodic smoothed noisy sightline; width=trough_n_bins*dv_kms",
+    "trough_fits_window": "All bins of the selected trough are inside the stored 87-bin aperture; other troughs may also appear in that aperture",
+    "whole_los_below_recovery": "All 362 smoothed noisy bins are below 0.85; recomputed separately for each SNR/seed",
+    "window_id_formula": "(((((4+model_code)*128+snr_resel)*4+noise_seed_index)*16384+los_id)*512+center_pixel)",
+    "window_id_scope": "Stable under row reordering/reruns with the same enumeration and inputs; use dataset_id plus window_id across releases; IDs are not model features",
+    "bootstrap": {
+      "draws": 5000,
+      "seed": 20261011,
+      "n_target": null,
+      "pool": "2010 held-out LOS/model in the original 134 bundles; shared paired bundle resamples; existing seed treatment unchanged"
+    }
+  },
+  "n_windows": 433195,
+  "input_sha256": {
+    "outputs/uvb_mean_flux/manifests/z0_b15_seed42.npz": "a66e12b706033c2e4ed57ef54aea54ccc69e6a24c97a260fe09df9d30e312ebd",
+    "outputs/cos_lsf_snr/perchunk_tuned/grouped_split.npz": "d102bcae98f53c6bb75261d464329caf36bd5f4e4ada9d30f10e7611bce90c72",
+    "outputs/cos_lsf_snr/perchunk_tuned/training_signature.json": "bd00e691316d0e0edf8bd2fead8d8f5fbb8d4283525397bfd4c420c17c061506",
+    "notebooks/sujin_export_step.py": "9549a762ac38979914197ed96c850931ac737ce4d36d2da870911283fe460f67",
+    "outputs/cos_lsf_snr/snr_sweep/clean_flux/EX0.npz": "fb1ee3b4a209d6762c52f18dff61358166f067916709f24f0739ab356e8a20d6",
+    "outputs/cos_lsf_snr/snr_sweep/clean_flux/EX1.npz": "cfbe3af2d1804c8052d8090afc6eeee620342701e97ab1a7f518d7d9d169e94d",
+    "outputs/cos_lsf_snr/snr_sweep/clean_flux/EX2.npz": "974a3b5513cb17711822d60fcde53c1d89e9dee3ef9ac52e3182c3071e761c7c",
+    "outputs/cos_lsf_snr/snr_sweep/clean_flux/EX3.npz": "a178d2c9d46f1c3bd007855bd7668d0a71b10c6f8d862d2509fb37f5ac9b4709",
+    "outputs/cos_lsf_snr/strong_absorbers/recovery085_20261019T072243078016Z/window_qa/window_examples.csv": "80c9adf4a575e5a7f08af812614c9c9f09e3adf7c33a6b61e9f6e85d6023162f",
+    "outputs/cos_lsf_snr/strong_absorbers/recovery085_20261019T072243078016Z/window_qa/window_examples_snr20.png": "7069f0bbb007eb1b4eafcf4efe211a5a6bbc07b08551573003f750febc8a377d",
+    "outputs/cos_lsf_snr/strong_absorbers/recovery085_20261019T072243078016Z/window_qa/window_examples_snr50.png": "e6509982ba8e82172b28b089485a1ee8a21e6ecb4cacb057943196552733e8a8",
+    "outputs/cos_lsf_snr/strong_absorbers/recovery085_20261019T072243078016Z/window_qa/qa_settings.json": "4f30bbc2020806d77d3d97aca71e110906cbc8c6b890cc8207c0c59ddcfc71f2",
+    "outputs/cos_lsf_snr/strong_absorbers/recovery085_20261019T072243078016Z/window_qa/native_source_audit.csv": "4e204d0ea8254038b04ac3368929bcc64ba4fd8cb6d0ef48594ff08d94216d10",
+    "outputs/cos_lsf_snr/strong_absorbers/recovery085_20261019T072243078016Z/window_qa/whole_los_clean_census.csv": "deb3c832539ed0988527dc8d4a3d2b55864a8504316592c6ff760eb46a3253e6"
+  },
+  "cached_role_training_key": "2176d68853462ef639a9069f373c488560ea8acbaf15ac0e89dacf1636a8a191",
+  "cached_split_sha256": "f661087d8f4ed82e56ec9909e2780066673d8c66543912eb0ad4c55cc38d4ded",
+  "clean_metadata": {
+    "EX0": {
+      "dv_out": 6.906077348066298,
+      "los_sha256": "ddffd1d43106cb33e09b7d0f0ae5d9e1db6b8713639ec6d37275dc5b78a4a4c7",
+      "lsf_cenwave": 1291,
+      "lsf_configuration_provisional": true,
+      "lsf_dispersion_A_per_pixel": 0.00997,
+      "lsf_file": "/Users/antareepgogoi/Codes/lya_forest_ml/data/reference/cos_lsf/aa_LSFTable_G130M_1291_LP1_cn.dat",
+      "lsf_grating": "G130M",
+      "lsf_kernel_pixels": 739,
+      "lsf_lifetime_position": 1,
+      "lsf_model": "tabulated_cos",
+      "lsf_resampling": "PCHIP cumulative native-pixel weights",
+      "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+      "lsf_wavelength_A": 1300.0,
+      "max_mean_flux_error": 5.551115123125783e-15,
+      "model": "EX0",
+      "n_los": 10000,
+      "n_pixels_in": 2499,
+      "n_pixels_out": 362,
+      "noise_added": false,
+      "noise_sigma": null,
+      "observation_range_A": [
+        1220.0,
+        1380.0
+      ],
+      "observation_reference": "pg1048_all.dat",
+      "redshift": 0.0,
+      "sampling_convention": "median valid adjacent pixel velocity spacing",
+      "signature": {
+        "cache_schema": 1,
+        "files_sha256": {
+          "calibration": "998df0a023538d605e735878ac6cb470840f9e4de79628a9aa4d26246a591adf",
+          "forward_model_code": "7c398d329f3acfe26bdbfc7b67a467f3ac441f0ee137255b5fc93e2910ab2931",
+          "instrument_code": "f36912f1b4d846586eba7e78132682d9a47a02f3aa2ca0f9ce2d785241d9b083",
+          "lsf": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+          "manifest": "a66e12b706033c2e4ed57ef54aea54ccc69e6a24c97a260fe09df9d30e312ebd",
+          "spectra": "e2d739f18ccbbe1f9deaec440253e071f5f1081eb50a6d8abe6758dd2dc3972b"
+        },
+        "h5py_version": "3.15.1",
+        "lsf_dispersion_A_per_pixel": 0.00997,
+        "lsf_wavelength_A": 1300.0,
+        "model": "EX0",
+        "n_pixels_out": 362,
+        "numpy_version": "1.26.4",
+        "velocity_length_kms": 2500.0
+      },
+      "tau_scale": 0.970524389797202
+    },
+    "EX1": {
+      "dv_out": 6.906077348066298,
+      "los_sha256": "ddffd1d43106cb33e09b7d0f0ae5d9e1db6b8713639ec6d37275dc5b78a4a4c7",
+      "lsf_cenwave": 1291,
+      "lsf_configuration_provisional": true,
+      "lsf_dispersion_A_per_pixel": 0.00997,
+      "lsf_file": "/Users/antareepgogoi/Codes/lya_forest_ml/data/reference/cos_lsf/aa_LSFTable_G130M_1291_LP1_cn.dat",
+      "lsf_grating": "G130M",
+      "lsf_kernel_pixels": 739,
+      "lsf_lifetime_position": 1,
+      "lsf_model": "tabulated_cos",
+      "lsf_resampling": "PCHIP cumulative native-pixel weights",
+      "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+      "lsf_wavelength_A": 1300.0,
+      "max_mean_flux_error": 5.218048215738236e-15,
+      "model": "EX1",
+      "n_los": 10000,
+      "n_pixels_in": 2499,
+      "n_pixels_out": 362,
+      "noise_added": false,
+      "noise_sigma": null,
+      "observation_range_A": [
+        1220.0,
+        1380.0
+      ],
+      "observation_reference": "pg1048_all.dat",
+      "redshift": 0.0,
+      "sampling_convention": "median valid adjacent pixel velocity spacing",
+      "signature": {
+        "cache_schema": 1,
+        "files_sha256": {
+          "calibration": "998df0a023538d605e735878ac6cb470840f9e4de79628a9aa4d26246a591adf",
+          "forward_model_code": "7c398d329f3acfe26bdbfc7b67a467f3ac441f0ee137255b5fc93e2910ab2931",
+          "instrument_code": "f36912f1b4d846586eba7e78132682d9a47a02f3aa2ca0f9ce2d785241d9b083",
+          "lsf": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+          "manifest": "a66e12b706033c2e4ed57ef54aea54ccc69e6a24c97a260fe09df9d30e312ebd",
+          "spectra": "7a906da16bf64b7e7afccd0cd88eb69260a4e26eb542f04f5f7267b83f19f822"
+        },
+        "h5py_version": "3.15.1",
+        "lsf_dispersion_A_per_pixel": 0.00997,
+        "lsf_wavelength_A": 1300.0,
+        "model": "EX1",
+        "n_pixels_out": 362,
+        "numpy_version": "1.26.4",
+        "velocity_length_kms": 2500.0
+      },
+      "tau_scale": 1.0675314406392244
+    },
+    "EX2": {
+      "dv_out": 6.906077348066298,
+      "los_sha256": "ddffd1d43106cb33e09b7d0f0ae5d9e1db6b8713639ec6d37275dc5b78a4a4c7",
+      "lsf_cenwave": 1291,
+      "lsf_configuration_provisional": true,
+      "lsf_dispersion_A_per_pixel": 0.00997,
+      "lsf_file": "/Users/antareepgogoi/Codes/lya_forest_ml/data/reference/cos_lsf/aa_LSFTable_G130M_1291_LP1_cn.dat",
+      "lsf_grating": "G130M",
+      "lsf_kernel_pixels": 739,
+      "lsf_lifetime_position": 1,
+      "lsf_model": "tabulated_cos",
+      "lsf_resampling": "PCHIP cumulative native-pixel weights",
+      "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+      "lsf_wavelength_A": 1300.0,
+      "max_mean_flux_error": 5.329070518200751e-15,
+      "model": "EX2",
+      "n_los": 10000,
+      "n_pixels_in": 2499,
+      "n_pixels_out": 362,
+      "noise_added": false,
+      "noise_sigma": null,
+      "observation_range_A": [
+        1220.0,
+        1380.0
+      ],
+      "observation_reference": "pg1048_all.dat",
+      "redshift": 0.0,
+      "sampling_convention": "median valid adjacent pixel velocity spacing",
+      "signature": {
+        "cache_schema": 1,
+        "files_sha256": {
+          "calibration": "998df0a023538d605e735878ac6cb470840f9e4de79628a9aa4d26246a591adf",
+          "forward_model_code": "7c398d329f3acfe26bdbfc7b67a467f3ac441f0ee137255b5fc93e2910ab2931",
+          "instrument_code": "f36912f1b4d846586eba7e78132682d9a47a02f3aa2ca0f9ce2d785241d9b083",
+          "lsf": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+          "manifest": "a66e12b706033c2e4ed57ef54aea54ccc69e6a24c97a260fe09df9d30e312ebd",
+          "spectra": "fe46bbd76f8730b5b6373aa7e4628ebce64e06a6f41c4f72b7c3e3ef15b727b3"
+        },
+        "h5py_version": "3.15.1",
+        "lsf_dispersion_A_per_pixel": 0.00997,
+        "lsf_wavelength_A": 1300.0,
+        "model": "EX2",
+        "n_pixels_out": 362,
+        "numpy_version": "1.26.4",
+        "velocity_length_kms": 2500.0
+      },
+      "tau_scale": 0.8768067115476661
+    },
+    "EX3": {
+      "dv_out": 6.906077348066298,
+      "los_sha256": "ddffd1d43106cb33e09b7d0f0ae5d9e1db6b8713639ec6d37275dc5b78a4a4c7",
+      "lsf_cenwave": 1291,
+      "lsf_configuration_provisional": true,
+      "lsf_dispersion_A_per_pixel": 0.00997,
+      "lsf_file": "/Users/antareepgogoi/Codes/lya_forest_ml/data/reference/cos_lsf/aa_LSFTable_G130M_1291_LP1_cn.dat",
+      "lsf_grating": "G130M",
+      "lsf_kernel_pixels": 739,
+      "lsf_lifetime_position": 1,
+      "lsf_model": "tabulated_cos",
+      "lsf_resampling": "PCHIP cumulative native-pixel weights",
+      "lsf_sha256": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+      "lsf_wavelength_A": 1300.0,
+      "max_mean_flux_error": 5.551115123125783e-15,
+      "model": "EX3",
+      "n_los": 10000,
+      "n_pixels_in": 2499,
+      "n_pixels_out": 362,
+      "noise_added": false,
+      "noise_sigma": null,
+      "observation_range_A": [
+        1220.0,
+        1380.0
+      ],
+      "observation_reference": "pg1048_all.dat",
+      "redshift": 0.0,
+      "sampling_convention": "median valid adjacent pixel velocity spacing",
+      "signature": {
+        "cache_schema": 1,
+        "files_sha256": {
+          "calibration": "998df0a023538d605e735878ac6cb470840f9e4de79628a9aa4d26246a591adf",
+          "forward_model_code": "7c398d329f3acfe26bdbfc7b67a467f3ac441f0ee137255b5fc93e2910ab2931",
+          "instrument_code": "f36912f1b4d846586eba7e78132682d9a47a02f3aa2ca0f9ce2d785241d9b083",
+          "lsf": "da05757685f319ec5246a29266b8ba784ce8d87bf977813e7f438b21e8822b01",
+          "manifest": "a66e12b706033c2e4ed57ef54aea54ccc69e6a24c97a260fe09df9d30e312ebd",
+          "spectra": "69373a239eed8a367208fa9f3a4a459123705aa72f13d533ab76310e46d42462"
+        },
+        "h5py_version": "3.15.1",
+        "lsf_dispersion_A_per_pixel": 0.00997,
+        "lsf_wavelength_A": 1300.0,
+        "model": "EX3",
+        "n_pixels_out": 362,
+        "numpy_version": "1.26.4",
+        "velocity_length_kms": 2500.0
+      },
+      "tau_scale": 1.1073057870014982
+    }
+  },
+  "helper_source_sha256": "76c64c17c8d74fee5ef73e876e33fb8bf4e1185285bc5e78538f383fe0a217a6",
+  "array_sha256": {
+    "windows": "99fcdd6e593bc840460961850bbac1e98408afe12012468432eaddf9a504cb74",
+    "labels": "7f91c7792d977567dcd65965cb07578a539602d26940f022917e62f791acd2a0",
+    "los_id": "e62daa5d022120fc1baa97bc0c56b364ead53fa4914a3729158847e2333fdced",
+    "bundle_id": "2c166dbe8138dfe7ff4c8761e98f54ee9f346cefad164c6a30a47e624e8461fa",
+    "center_pixel": "cb3673041109461904d66943f47807d9310355eca1aa55a68c501fd181acd134",
+    "snr_resel": "b4250f95b03283bf245a98a8fd9a59c785d51597ce787de84af9da00d2a4a021",
+    "noise_seed": "bfd06f1648a6d84811cb112a8664006c344ab3c2e4f6be9ebafbca3d8cd666a0",
+    "sigma_bin": "83c9cb7a0aab09e390811a7e1dcfcb0861c7d68a68f56e59e8e6b98134c11647",
+    "fmin": "458fcea88c014c0aa229ff1fee7d90e8e5a3857e60b2d377711c212ba982a15a",
+    "depth": "a95b19f885545e507932fa9dcd04bc9051f34e71ef16901bdad6367616a8ccf2",
+    "depth_bin": "868f49259a0f28ac778502a344c9f5ef26816cc61b35d8f0ff4b29520e4ac48d",
+    "n_merged": "b0c56b9b705fda5a07877e96a1b0c8e9908302881d86e98533b7f7476a93fccb",
+    "wraps_boundary": "ee42d1bd44dea76f84f9213d850e4597b6c85157c912436200ba11faeb198a53",
+    "window_id": "1454a9a6eaf26ce09fade343c54d33d42559028f9b690ea5ba2b5e7d5da09725",
+    "group_id": "e62daa5d022120fc1baa97bc0c56b364ead53fa4914a3729158847e2333fdced",
+    "role": "799298f18115a466c681ecb5d41fcf164a28611b03ea329fc3bb9c605f22872a",
+    "trough_n_bins": "e32a31c09cbb333dc861151ebc9803ebacea53e22d5ea0d8ec518aa7cc88b96a",
+    "trough_fits_window": "5f3c56668fc0214fe2615b3f65b489a266e8fdbcb172031898ac1d9086cc88c5",
+    "whole_los_below_recovery": "ffa6e020633fe0a0f7b73a3fc402d3d535b35b5ce7a7c4c08f5a3e9e9073daf1",
+    "velocity_kms": "59d96c928e0132ec7b29329423d940109d2ba87b1fbc19934efd46e0ed0769df",
+    "ew_blue_bin_width_kms": "c8909e26824f746c72ea4daaa747d426eb70a47d3a60abbf10fc4b7c8b01bce7",
+    "ew_red_bin_width_kms": "ca22dcb2afa69e21965cf1f115e3af36f13f29d699872abd51d822da2319769c",
+    "model_names": "3b1341325b0e384e112a16bd3e0cf84954a7a1e1d449d1d359063d596f9609a0",
+    "role_names": "59d6b10852793f020c0cb532c4ca26a09a9c31e3fc72957fe2c58e71ae2fed94",
+    "depth_names": "de25c5f7b167bfd055a5dca32fabeec7ccb59d4217db14c2992cd9fac4eec834",
+    "snr_levels": "b50475ff0e1d4d773ae59cdcffd85d478368577458457adf64dd3e3f949ff09b",
+    "noise_seeds": "62949cfc5134a64baa7175f80e7d77a7cd773a4a48072ab36361a05f5f515e73",
+    "los_role": "df4b5804919b238572ecab39a2c2b1056726419ec0a142a4713e656865f0db11",
+    "los_bundle": "36423cc4ad076d4942ede963f07acb330d4caff80b51b2f7c34b78fcd9147d61",
+    "manifest_bundles": "5df73f3bc583f09cf8ce882b90436160d75b43784c3a74c79894b87f720adb5e",
+    "test_bundle_ids": "80c9836315c51f95a5426afde0c67a8cc7e4d15405eb9adbe3c5521ab528455b"
+  },
+  "schema": {
+    "windows": {
+      "shape": [
+        433195,
+        87
+      ],
+      "dtype": "float32",
+      "per_window": true
+    },
+    "labels": {
+      "shape": [
+        433195
+      ],
+      "dtype": "uint8",
+      "per_window": true
+    },
+    "los_id": {
+      "shape": [
+        433195
+      ],
+      "dtype": "int32",
+      "per_window": true
+    },
+    "bundle_id": {
+      "shape": [
+        433195
+      ],
+      "dtype": "int16",
+      "per_window": true
+    },
+    "center_pixel": {
+      "shape": [
+        433195
+      ],
+      "dtype": "int16",
+      "per_window": true
+    },
+    "snr_resel": {
+      "shape": [
+        433195
+      ],
+      "dtype": "int16",
+      "per_window": true
+    },
+    "noise_seed": {
+      "shape": [
+        433195
+      ],
+      "dtype": "int32",
+      "per_window": true
+    },
+    "sigma_bin": {
+      "shape": [
+        433195
+      ],
+      "dtype": "float32",
+      "per_window": true
+    },
+    "fmin": {
+      "shape": [
+        433195
+      ],
+      "dtype": "float64",
+      "per_window": true
+    },
+    "depth": {
+      "shape": [
+        433195
+      ],
+      "dtype": "float64",
+      "per_window": true
+    },
+    "depth_bin": {
+      "shape": [
+        433195
+      ],
+      "dtype": "uint8",
+      "per_window": true
+    },
+    "n_merged": {
+      "shape": [
+        433195
+      ],
+      "dtype": "uint16",
+      "per_window": true
+    },
+    "wraps_boundary": {
+      "shape": [
+        433195
+      ],
+      "dtype": "bool",
+      "per_window": true
+    },
+    "window_id": {
+      "shape": [
+        433195
+      ],
+      "dtype": "uint64",
+      "per_window": true
+    },
+    "group_id": {
+      "shape": [
+        433195
+      ],
+      "dtype": "int32",
+      "per_window": true
+    },
+    "role": {
+      "shape": [
+        433195
+      ],
+      "dtype": "uint8",
+      "per_window": true
+    },
+    "trough_n_bins": {
+      "shape": [
+        433195
+      ],
+      "dtype": "uint16",
+      "per_window": true
+    },
+    "trough_fits_window": {
+      "shape": [
+        433195
+      ],
+      "dtype": "bool",
+      "per_window": true
+    },
+    "whole_los_below_recovery": {
+      "shape": [
+        433195
+      ],
+      "dtype": "bool",
+      "per_window": true
+    },
+    "velocity_kms": {
+      "shape": [
+        87
+      ],
+      "dtype": "float64",
+      "per_window": false
+    },
+    "ew_blue_bin_width_kms": {
+      "shape": [
+        87
+      ],
+      "dtype": "float64",
+      "per_window": false
+    },
+    "ew_red_bin_width_kms": {
+      "shape": [
+        87
+      ],
+      "dtype": "float64",
+      "per_window": false
+    },
+    "model_names": {
+      "shape": [
+        4
+      ],
+      "dtype": "<U3",
+      "per_window": false
+    },
+    "role_names": {
+      "shape": [
+        4
+      ],
+      "dtype": "<U11",
+      "per_window": false
+    },
+    "depth_names": {
+      "shape": [
+        3
+      ],
+      "dtype": "<U19",
+      "per_window": false
+    },
+    "snr_levels": {
+      "shape": [
+        2
+      ],
+      "dtype": "int16",
+      "per_window": false
+    },
+    "noise_seeds": {
+      "shape": [
+        3
+      ],
+      "dtype": "int32",
+      "per_window": false
+    },
+    "los_role": {
+      "shape": [
+        10000
+      ],
+      "dtype": "int8",
+      "per_window": false
+    },
+    "los_bundle": {
+      "shape": [
+        10000
+      ],
+      "dtype": "int16",
+      "per_window": false
+    },
+    "manifest_bundles": {
+      "shape": [
+        666,
+        15
+      ],
+      "dtype": "int32",
+      "per_window": false
+    },
+    "test_bundle_ids": {
+      "shape": [
+        134
+      ],
+      "dtype": "int16",
+      "per_window": false
+    }
+  },
+  "role_counts": [
+    {
+      "role": "train",
+      "saved_split_key": "fit_los",
+      "assigned_los": 6384,
+      "los_with_exported_windows": 6290,
+      "los_without_exported_windows": 94
+    },
+    {
+      "role": "validation",
+      "saved_split_key": "tune_los",
+      "assigned_los": 798,
+      "los_with_exported_windows": 780,
+      "los_without_exported_windows": 18
+    },
+    {
+      "role": "calibration",
+      "saved_split_key": "calibration_los",
+      "assigned_los": 798,
+      "los_with_exported_windows": 779,
+      "los_without_exported_windows": 19
+    },
+    {
+      "role": "test",
+      "saved_split_key": "test_los",
+      "assigned_los": 2010,
+      "los_with_exported_windows": 1979,
+      "los_without_exported_windows": 31
+    }
+  ],
+  "window_counts": [
+    {
+      "snr": 20,
+      "role": "train",
+      "model": "EX0",
+      "n_windows": 40171,
+      "n_los_with_windows": 5841,
+      "n_merged_windows": 11218,
+      "n_whole_los_windows": 18,
+      "n_troughs_outside_window": 114
+    },
+    {
+      "snr": 20,
+      "role": "validation",
+      "model": "EX0",
+      "n_windows": 5049,
+      "n_los_with_windows": 735,
+      "n_merged_windows": 1373,
+      "n_whole_los_windows": 0,
+      "n_troughs_outside_window": 12
+    },
+    {
+      "snr": 20,
+      "role": "calibration",
+      "model": "EX0",
+      "n_windows": 5247,
+      "n_los_with_windows": 722,
+      "n_merged_windows": 1440,
+      "n_whole_los_windows": 0,
+      "n_troughs_outside_window": 8
+    },
+    {
+      "snr": 20,
+      "role": "test",
+      "model": "EX0",
+      "n_windows": 12487,
+      "n_los_with_windows": 1826,
+      "n_merged_windows": 3527,
+      "n_whole_los_windows": 3,
+      "n_troughs_outside_window": 35
+    },
+    {
+      "snr": 50,
+      "role": "train",
+      "model": "EX0",
+      "n_windows": 28225,
+      "n_los_with_windows": 5114,
+      "n_merged_windows": 4780,
+      "n_whole_los_windows": 18,
+      "n_troughs_outside_window": 126
+    },
+    {
+      "snr": 50,
+      "role": "calibration",
+      "model": "EX0",
+      "n_windows": 3766,
+      "n_los_with_windows": 642,
+      "n_merged_windows": 608,
+      "n_whole_los_windows": 3,
+      "n_troughs_outside_window": 12
+    },
+    {
+      "snr": 50,
+      "role": "validation",
+      "model": "EX0",
+      "n_windows": 3638,
+      "n_los_with_windows": 647,
+      "n_merged_windows": 547,
+      "n_whole_los_windows": 6,
+      "n_troughs_outside_window": 17
+    },
+    {
+      "snr": 50,
+      "role": "test",
+      "model": "EX0",
+      "n_windows": 8844,
+      "n_los_with_windows": 1595,
+      "n_merged_windows": 1471,
+      "n_whole_los_windows": 3,
+      "n_troughs_outside_window": 39
+    },
+    {
+      "snr": 20,
+      "role": "train",
+      "model": "EX1",
+      "n_windows": 39608,
+      "n_los_with_windows": 5755,
+      "n_merged_windows": 11166,
+      "n_whole_los_windows": 13,
+      "n_troughs_outside_window": 85
+    },
+    {
+      "snr": 20,
+      "role": "validation",
+      "model": "EX1",
+      "n_windows": 4984,
+      "n_los_with_windows": 719,
+      "n_merged_windows": 1324,
+      "n_whole_los_windows": 3,
+      "n_troughs_outside_window": 12
+    },
+    {
+      "snr": 20,
+      "role": "calibration",
+      "model": "EX1",
+      "n_windows": 5337,
+      "n_los_with_windows": 728,
+      "n_merged_windows": 1503,
+      "n_whole_los_windows": 0,
+      "n_troughs_outside_window": 6
+    },
+    {
+      "snr": 20,
+      "role": "test",
+      "model": "EX1",
+      "n_windows": 12412,
+      "n_los_with_windows": 1813,
+      "n_merged_windows": 3516,
+      "n_whole_los_windows": 6,
+      "n_troughs_outside_window": 28
+    },
+    {
+      "snr": 50,
+      "role": "train",
+      "model": "EX1",
+      "n_windows": 28038,
+      "n_los_with_windows": 5080,
+      "n_merged_windows": 4852,
+      "n_whole_los_windows": 15,
+      "n_troughs_outside_window": 90
+    },
+    {
+      "snr": 50,
+      "role": "validation",
+      "model": "EX1",
+      "n_windows": 3555,
+      "n_los_with_windows": 634,
+      "n_merged_windows": 551,
+      "n_whole_los_windows": 3,
+      "n_troughs_outside_window": 17
+    },
+    {
+      "snr": 50,
+      "role": "calibration",
+      "model": "EX1",
+      "n_windows": 3821,
+      "n_los_with_windows": 648,
+      "n_merged_windows": 625,
+      "n_whole_los_windows": 0,
+      "n_troughs_outside_window": 9
+    },
+    {
+      "snr": 50,
+      "role": "test",
+      "model": "EX1",
+      "n_windows": 8781,
+      "n_los_with_windows": 1578,
+      "n_merged_windows": 1493,
+      "n_whole_los_windows": 6,
+      "n_troughs_outside_window": 37
+    },
+    {
+      "snr": 20,
+      "role": "train",
+      "model": "EX2",
+      "n_windows": 39711,
+      "n_los_with_windows": 5869,
+      "n_merged_windows": 11595,
+      "n_whole_los_windows": 15,
+      "n_troughs_outside_window": 110
+    },
+    {
+      "snr": 20,
+      "role": "validation",
+      "model": "EX2",
+      "n_windows": 4930,
+      "n_los_with_windows": 726,
+      "n_merged_windows": 1347,
+      "n_whole_los_windows": 0,
+      "n_troughs_outside_window": 10
+    },
+    {
+      "snr": 20,
+      "role": "calibration",
+      "model": "EX2",
+      "n_windows": 5412,
+      "n_los_with_windows": 742,
+      "n_merged_windows": 1613,
+      "n_whole_los_windows": 0,
+      "n_troughs_outside_window": 11
+    },
+    {
+      "snr": 20,
+      "role": "test",
+      "model": "EX2",
+      "n_windows": 12503,
+      "n_los_with_windows": 1850,
+      "n_merged_windows": 3649,
+      "n_whole_los_windows": 3,
+      "n_troughs_outside_window": 26
+    },
+    {
+      "snr": 50,
+      "role": "train",
+      "model": "EX2",
+      "n_windows": 28212,
+      "n_los_with_windows": 5197,
+      "n_merged_windows": 5018,
+      "n_whole_los_windows": 16,
+      "n_troughs_outside_window": 125
+    },
+    {
+      "snr": 50,
+      "role": "calibration",
+      "model": "EX2",
+      "n_windows": 3846,
+      "n_los_with_windows": 664,
+      "n_merged_windows": 703,
+      "n_whole_los_windows": 0,
+      "n_troughs_outside_window": 13
+    },
+    {
+      "snr": 50,
+      "role": "validation",
+      "model": "EX2",
+      "n_windows": 3519,
+      "n_los_with_windows": 652,
+      "n_merged_windows": 578,
+      "n_whole_los_windows": 0,
+      "n_troughs_outside_window": 16
+    },
+    {
+      "snr": 50,
+      "role": "test",
+      "model": "EX2",
+      "n_windows": 8870,
+      "n_los_with_windows": 1608,
+      "n_merged_windows": 1609,
+      "n_whole_los_windows": 3,
+      "n_troughs_outside_window": 29
+    },
+    {
+      "snr": 20,
+      "role": "train",
+      "model": "EX3",
+      "n_windows": 41921,
+      "n_los_with_windows": 5948,
+      "n_merged_windows": 10868,
+      "n_whole_los_windows": 24,
+      "n_troughs_outside_window": 126
+    },
+    {
+      "snr": 20,
+      "role": "calibration",
+      "model": "EX3",
+      "n_windows": 5452,
+      "n_los_with_windows": 747,
+      "n_merged_windows": 1443,
+      "n_whole_los_windows": 0,
+      "n_troughs_outside_window": 16
+    },
+    {
+      "snr": 20,
+      "role": "validation",
+      "model": "EX3",
+      "n_windows": 5126,
+      "n_los_with_windows": 745,
+      "n_merged_windows": 1315,
+      "n_whole_los_windows": 5,
+      "n_troughs_outside_window": 12
+    },
+    {
+      "snr": 20,
+      "role": "test",
+      "model": "EX3",
+      "n_windows": 13071,
+      "n_los_with_windows": 1875,
+      "n_merged_windows": 3431,
+      "n_whole_los_windows": 9,
+      "n_troughs_outside_window": 49
+    },
+    {
+      "snr": 50,
+      "role": "train",
+      "model": "EX3",
+      "n_windows": 29663,
+      "n_los_with_windows": 5270,
+      "n_merged_windows": 4750,
+      "n_whole_los_windows": 27,
+      "n_troughs_outside_window": 129
+    },
+    {
+      "snr": 50,
+      "role": "validation",
+      "model": "EX3",
+      "n_windows": 3718,
+      "n_los_with_windows": 659,
+      "n_merged_windows": 556,
+      "n_whole_los_windows": 6,
+      "n_troughs_outside_window": 17
+    },
+    {
+      "snr": 50,
+      "role": "calibration",
+      "model": "EX3",
+      "n_windows": 3944,
+      "n_los_with_windows": 665,
+      "n_merged_windows": 592,
+      "n_whole_los_windows": 4,
+      "n_troughs_outside_window": 15
+    },
+    {
+      "snr": 50,
+      "role": "test",
+      "model": "EX3",
+      "n_windows": 9334,
+      "n_los_with_windows": 1638,
+      "n_merged_windows": 1434,
+      "n_whole_los_windows": 11,
+      "n_troughs_outside_window": 51
+    }
+  ],
+  "flag_counts": [
+    {
+      "snr": 20,
+      "n_windows": 253421,
+      "n_whole_los_windows": 99,
+      "n_troughs_outside_window": 660
+    },
+    {
+      "snr": 50,
+      "n_windows": 179774,
+      "n_whole_los_windows": 121,
+      "n_troughs_outside_window": 742
+    }
+  ],
+  "native_source_audit": [
+    {
+      "model": "EX1",
+      "los_id": 4696,
+      "scaled_tau_min": 0.6303982012281544,
+      "scaled_tau_max": 10052037.67636896,
+      "native_F_mean": 0.1583491578587878,
+      "native_F_max": 0.5323797645170284,
+      "native_zero_fraction": 0.0832332933173269,
+      "clean_F_max": 0.5060120268402787,
+      "rebuild_max_abs_error": 0.0
+    },
+    {
+      "model": "EX3",
+      "los_id": 5753,
+      "scaled_tau_min": 4.606149003238671,
+      "scaled_tau_max": 75196834.45827225,
+      "native_F_mean": 0.0007149258979105,
+      "native_F_max": 0.0099902166163476,
+      "native_zero_fraction": 0.1300520208083233,
+      "clean_F_max": 0.0073196958998271,
+      "rebuild_max_abs_error": 0.0
+    }
+  ],
+  "clean_whole_los_census": [
+    {
+      "model": "EX0",
+      "pool": "original_train",
+      "n_los": 7980,
+      "whole_los_below_085_clean": 10,
+      "percent": 0.12531328320802
+    },
+    {
+      "model": "EX0",
+      "pool": "test",
+      "n_los": 2010,
+      "whole_los_below_085_clean": 2,
+      "percent": 0.099502487562189
+    },
+    {
+      "model": "EX1",
+      "pool": "original_train",
+      "n_los": 7980,
+      "whole_los_below_085_clean": 6,
+      "percent": 0.075187969924812
+    },
+    {
+      "model": "EX1",
+      "pool": "test",
+      "n_los": 2010,
+      "whole_los_below_085_clean": 2,
+      "percent": 0.099502487562189
+    },
+    {
+      "model": "EX2",
+      "pool": "original_train",
+      "n_los": 7980,
+      "whole_los_below_085_clean": 6,
+      "percent": 0.075187969924812
+    },
+    {
+      "model": "EX2",
+      "pool": "test",
+      "n_los": 2010,
+      "whole_los_below_085_clean": 1,
+      "percent": 0.0497512437810945
+    },
+    {
+      "model": "EX3",
+      "pool": "original_train",
+      "n_los": 7980,
+      "whole_los_below_085_clean": 13,
+      "percent": 0.162907268170426
+    },
+    {
+      "model": "EX3",
+      "pool": "test",
+      "n_los": 2010,
+      "whole_los_below_085_clean": 4,
+      "percent": 0.1990049751243781
+    }
+  ],
+  "validation": {
+    "all_exported_flux_reproduced": true,
+    "disjoint_parent_roles": true,
+    "validation_equals_saved_tune_los": true,
+    "no_windows_removed_for_saturation": true
+  },
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3"
+  },
+  "analysis_input_hashes": {
+    "test_bundle_counts": "fcec9cc7eeae55b13387ce953df33eddb33a4fe165d588bf00d3012539b474da",
+    "profile_sum": "457e91f6ac50bc322dafd4beb993e22cba0b3780af271298de4d4c5bea3fe2a2",
+    "clean_profile_sum": "fc0d0f23fd374edc9c251aab5a07b05b54b14ac82dbb9716c01d67d701e21656"
+  }
+}

@@ -671,6 +671,8 @@ depth cut. Incidence therefore need not vary monotonically with S/N.
 
 ### Observable incidence
 
+> **Superseded.** This section records the earlier 50 km/s merging rule and its nominal 1,113-chunk interval scaling. The October 19 analysis uses flux recovery to 0.85 and the full 2,010-sightline test path. [Revised incidence table](strong_absorber_results.md#noisy-incidence-with-flux-recovery)
+
 EX3 has a positive estimated incidence excess over EX0 at every
 tested S/N, but every reported 95% interval includes zero.
 
